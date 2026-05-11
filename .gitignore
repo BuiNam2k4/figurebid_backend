@@ -1,0 +1,10 @@
+target/
+*.log
+*.iml
+.idea/
+.vscode/
+.env
+.env.*
+!.env.render.example
+.dev-env
+.dev-env.*
