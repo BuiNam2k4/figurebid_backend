@@ -48,6 +48,12 @@ public class NewsController {
         return ResponseEntity.ok(ApiResponse.success(response, "News fetched successfully"));
     }
 
+    @GetMapping("/slug/{slug}")
+    public ResponseEntity<ApiResponse<NewsResponse>> getNewsBySlug(@PathVariable String slug) {
+        NewsResponse response = newsService.getNewsBySlug(slug);
+        return ResponseEntity.ok(ApiResponse.success(response, "News fetched successfully"));
+    }
+
     @GetMapping
     public ResponseEntity<ApiResponse<Page<NewsResponse>>> listNews(
             @RequestParam(required = false) String status,

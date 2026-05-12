@@ -53,6 +53,13 @@ public class NewsServiceImpl implements NewsService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public NewsResponse getNewsBySlug(String slug) {
+        News news = getNewsEntityBySlug(slug);
+        return newsMapper.toResponse(news);
+    }
+
+    @Override
     public NewsResponse updateNews(Long id, NewsRequest request, String actorIdentifier) {
         User actor = getUserByIdentifier(actorIdentifier);
         News news = getNewsEntityById(id);
@@ -109,6 +116,16 @@ public class NewsServiceImpl implements NewsService {
     private News getNewsEntityById(Long id) {
         return newsRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("News not found with id: " + id));
+    }
+
+    private News getNewsEntityBySlug(String slug) {
+        String normalized = slug == null ? "" : slug.trim().toLowerCase(Locale.ROOT);
+        if (normalized.isBlank()) {
+            throw new ResourceNotFoundException("News not found with slug: " + slug);
+        }
+
+        return newsRepository.findBySlug(normalized)
+                .orElseThrow(() -> new ResourceNotFoundException("News not found with slug: " + slug));
     }
 
     private void validateOwnershipOrAdmin(User actor, News news) {

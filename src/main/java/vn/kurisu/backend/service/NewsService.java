@@ -11,6 +11,8 @@ public interface NewsService {
 
     NewsResponse getNewsById(Long id);
 
+    NewsResponse getNewsBySlug(String slug);
+
     NewsResponse updateNews(Long id, NewsRequest request, String actorIdentifier);
 
     void deleteNews(Long id, String actorIdentifier);
